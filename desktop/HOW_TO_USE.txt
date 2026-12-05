@@ -1,40 +1,23 @@
 SOFTORA BUSINESS SUITE — QUICK START
-Version: 0.1.0
-Platform: Windows 10 / Windows 11 (64-bit)
 
-WHAT IS INCLUDED
-1. Stockroom — track items, quantities, low-stock levels and unit prices.
-2. Duebook — record customer balances and payment notes.
-3. Daymark — record sales and expenses and see totals.
-4. Supplier Manager — save supplier and contact details.
-5. Order Manager — track customer orders, quantities, totals and status.
+What it includes
+Stockroom (inventory), Duebook (customer dues), Daymark (daily sales and expenses), Supplier Manager, and Order Manager.
 
-INSTALL AND OPEN
-1. Download Softora-Business-Suite.exe from the Softora website.
-2. If Windows SmartScreen displays a warning for an unknown publisher, only continue if you downloaded the file from the official Softora website/release page and are comfortable proceeding. The app is not currently code-signed.
-3. Open the EXE. No Python installation is required.
-4. The app opens to the Stockroom workspace. Use the buttons on the left to switch workspaces.
+Getting started
+1. Download and open Softora-Business-Suite.exe on a Windows computer.
+2. If Windows shows an unsigned-app warning, verify that you downloaded it from the official Softora website/GitHub release before choosing whether to continue.
+3. Choose a workspace from the left sidebar.
+4. Use “+ Add record” to create an item, customer due, sale/expense, supplier or order.
+5. Select a row to edit or delete it. Use Search to find records.
+6. Choose “Export CSV” to save a spreadsheet-compatible backup of the current workspace.
 
-BASIC USE
-1. Choose a workspace from the left side.
-2. Select + Add record and fill in the fields.
-3. Select Save record. The new row appears in the table.
-4. To change a row, select it and choose Edit selected.
-5. To remove a row, select it and choose Delete selected. Deletion cannot be undone.
-6. Use Search to filter visible records.
-7. Choose Export CSV to save a spreadsheet-compatible copy of the current workspace.
+Your data
+Records are stored locally on this Windows computer in %LOCALAPPDATA%\\Softora\\softora_business.db. The standalone Softora apps use the same database, so their matching workspace data is shared on the same Windows user account. Back up this file regularly.
 
-IMPORTANT NOTES
-- Your records are stored locally in:
-  %LOCALAPPDATA%\Softora\softora_business.db
-- The app does not require an account or internet connection for normal use.
-- Make regular CSV exports and keep a backup copy somewhere safe.
-- Do not store passwords, card details, government ID numbers, or other highly sensitive information.
-- Check amounts, dates and records before using them for business or tax decisions.
-- This first release is a basic record-keeping tool. It does not connect to banks, send invoices, process payments, or sync across devices.
-- If you uninstall or delete the app folder, the database normally remains in your Windows user profile. To back up all data, close the app and copy the database file above.
+Important
+- This is an early release. Check your entries and keep separate backups.
+- No cloud sync, multi-user access, bank connection or payment processing is included.
+- Do not enter passwords, card details or other highly sensitive information.
+- Windows desktop app; not an Android/iPhone app.
 
-SUPPORT
-Use the Customer Care page on the Softora website. Include the app version, Windows version, which workspace you were using, and a description of the issue. Never send your database if it contains private customer information.
-
-Softora — Software built around your needs.
+Help: visit the Customer Care page on the Softora website.
