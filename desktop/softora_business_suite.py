@@ -37,6 +37,11 @@ MODULES = {
         "fields": [("order_ref", "Order ID"), ("customer", "Customer"), ("item", "Item / description"), ("quantity", "Quantity"), ("total", "Order total (₹)"), ("status", "Status"), ("order_date", "Date (YYYY-MM-DD)")],
         "numeric": {"quantity", "total"},
     },
+    "InvoiceLite": {"table": "invoices", "fields": [("invoice_no", "Invoice number"), ("customer", "Customer"), ("invoice_date", "Date (YYYY-MM-DD)"), ("subtotal", "Subtotal (₹)"), ("tax", "Tax (₹)"), ("total", "Total (₹)"), ("status", "Status: Draft / Sent / Paid")], "numeric": {"subtotal", "tax", "total"}},
+    "ExpenseTrack": {"table": "expenses", "fields": [("expense_date", "Date (YYYY-MM-DD)"), ("category", "Category"), ("description", "Description"), ("amount", "Amount (₹)"), ("payment_method", "Payment method"), ("notes", "Notes")], "numeric": {"amount"}},
+    "CustomerBook": {"table": "customers", "fields": [("customer", "Customer name"), ("phone", "Phone"), ("email", "Email"), ("address", "Address"), ("notes", "Notes")], "numeric": set()},
+    "QuoteDesk": {"table": "quotes", "fields": [("quote_no", "Quote number"), ("customer", "Customer"), ("quote_date", "Date (YYYY-MM-DD)"), ("description", "Work / items"), ("amount", "Quoted amount (₹)"), ("status", "Status: Draft / Sent / Accepted")], "numeric": {"amount"}},
+    "ServiceDesk": {"table": "service_jobs", "fields": [("job_no", "Job / ticket number"), ("customer", "Customer"), ("device_or_service", "Device / service"), ("received_date", "Received date (YYYY-MM-DD)"), ("due_date", "Due date (YYYY-MM-DD)"), ("status", "Status"), ("charge", "Charge (₹)"), ("notes", "Notes")], "numeric": {"charge"}},
 }
 
 def connect():
@@ -57,6 +62,11 @@ def connect():
         id INTEGER PRIMARY KEY, order_ref TEXT, customer TEXT NOT NULL, item TEXT,
         quantity REAL DEFAULT 1, total REAL DEFAULT 0, status TEXT DEFAULT 'New',
         order_date TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS invoices (id INTEGER PRIMARY KEY, invoice_no TEXT NOT NULL, customer TEXT NOT NULL, invoice_date TEXT, subtotal REAL DEFAULT 0, tax REAL DEFAULT 0, total REAL DEFAULT 0, status TEXT DEFAULT 'Draft', created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, expense_date TEXT NOT NULL, category TEXT, description TEXT, amount REAL DEFAULT 0, payment_method TEXT, notes TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, customer TEXT NOT NULL, phone TEXT, email TEXT, address TEXT, notes TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS quotes (id INTEGER PRIMARY KEY, quote_no TEXT NOT NULL, customer TEXT NOT NULL, quote_date TEXT, description TEXT, amount REAL DEFAULT 0, status TEXT DEFAULT 'Draft', created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    db.execute("""CREATE TABLE IF NOT EXISTS service_jobs (id INTEGER PRIMARY KEY, job_no TEXT NOT NULL, customer TEXT NOT NULL, device_or_service TEXT, received_date TEXT, due_date TEXT, status TEXT, charge REAL DEFAULT 0, notes TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
     db.commit()
     return db
 
@@ -78,7 +88,7 @@ class RecordDialog(tk.Toplevel):
             entry.grid(row=row, column=1, sticky="ew", pady=6)
             if values:
                 entry.insert(0, str(values.get(key, "")))
-            elif key in ("entry_date", "order_date"):
+            elif key in ("entry_date", "order_date", "invoice_date", "expense_date", "quote_date", "received_date", "due_date"):
                 entry.insert(0, date.today().isoformat())
             elif key == "entry_type":
                 entry.insert(0, "Sale")
@@ -115,10 +125,11 @@ class RecordDialog(tk.Toplevel):
             try: date.fromisoformat(data["entry_date"])
             except ValueError:
                 messagebox.showerror("Invalid date", "Use YYYY-MM-DD for the date.", parent=self); return
-        if "order_date" in data and data["order_date"]:
-            try: date.fromisoformat(data["order_date"])
-            except ValueError:
-                messagebox.showerror("Invalid date", "Use YYYY-MM-DD for the date.", parent=self); return
+        for date_key in ("order_date", "invoice_date", "expense_date", "quote_date", "received_date", "due_date"):
+            if date_key in data and data[date_key]:
+                try: date.fromisoformat(data[date_key])
+                except ValueError:
+                    messagebox.showerror("Invalid date", "Use YYYY-MM-DD for the date.", parent=self); return
         self.result = data
         self.destroy()
 
