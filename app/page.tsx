@@ -42,10 +42,10 @@ function BrandMark({ small = false }: { small?: boolean }) {
           <stop offset="1" stopColor="#8664F5" />
         </linearGradient>
       </defs>
-      <path d="M8 8h14v14H8z" rx="4" fill="url(#softora-gradient)" />
-      <path d="M26 8h14v14H26z" rx="4" fill="url(#softora-gradient)" opacity=".72" />
-      <path d="M8 26h14v14H8z" rx="4" fill="url(#softora-gradient)" opacity=".72" />
-      <path d="M26 26h14v14H26z" rx="4" fill="url(#softora-gradient)" />
+      <rect x="8" y="8" width="14" height="14" rx="4" fill="url(#softora-gradient)" />
+      <rect x="26" y="8" width="14" height="14" rx="4" fill="url(#softora-gradient)" opacity=".72" />
+      <rect x="8" y="26" width="14" height="14" rx="4" fill="url(#softora-gradient)" opacity=".72" />
+      <rect x="26" y="26" width="14" height="14" rx="4" fill="url(#softora-gradient)" />
       <path d="M22 15h4M15 22v4m18-4v4m-7 7h-4" stroke="#F7FAFF" strokeWidth="2" strokeLinecap="round" opacity=".9" />
     </svg>
   );
