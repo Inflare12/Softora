@@ -1,0 +1,19 @@
+SOFTORA CUSTOMERBOOK — QUICK GUIDE
+
+Keep customer names, contact details, addresses and notes in one searchable local list.
+
+GET STARTED
+1. Open CustomerBook.exe on a Windows computer.
+2. Select + Add record to create your first entry.
+3. Fill in the required first field and any other useful details.
+4. Select a row and use Edit selected or Delete selected when needed.
+5. Use Search to find records and Export CSV to make a backup.
+
+IMPORTANT
+- Your data is stored locally on this Windows user account in %LOCALAPPDATA%\\Softora\\softora_business.db.
+- Keep regular CSV backups using Export CSV.
+- These early tools do not sync between computers or users.
+- Check all financial and tax information before relying on it. Softora is not accounting or tax advice.
+- For safety, download only from the official Softora website or GitHub release.
+
+Support: use the Customer Care page on the Softora website.
