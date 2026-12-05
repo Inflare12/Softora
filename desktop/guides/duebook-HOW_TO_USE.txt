@@ -1,0 +1,22 @@
+SOFTORA DUEBOOK — QUICK START
+
+What it does
+Record customer balances, optional phone numbers, last payment dates and notes.
+
+Getting started
+1. Download and open Softora-duebook.exe on a Windows computer.
+2. If Windows shows an unsigned-app warning, verify that you downloaded it from the official Softora website/GitHub release before choosing whether to continue.
+3. Select “+ Add record” to enter your first customer due.
+4. Select a row to edit or delete it. Use Search to find records.
+5. Choose “Export CSV” to save a spreadsheet-compatible backup of the current section.
+
+Your data
+Records are stored locally on this Windows computer in %LOCALAPPDATA%\\Softora\\softora_business.db. The standalone apps share the same local database as Softora Business Suite, so the same module's records can be opened in either app on the same Windows user account. Back up this file regularly; uninstalling or deleting it can cause data loss.
+
+Important
+- This is an early release. Check your entries and keep separate backups.
+- No cloud sync, multi-user access, bank connection or payment processing is included.
+- Do not enter passwords, card details or other highly sensitive information.
+- Windows desktop app; not an Android/iPhone app.
+
+Help: visit the Customer Care page on the Softora website.
