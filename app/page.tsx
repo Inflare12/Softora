@@ -5,47 +5,92 @@ const plannedTools = [
     number: "01",
     name: "Stockroom",
     category: "Inventory",
-    description: "Know what is in stock, what is running low, and what needs attention.",
+    description: "Track items, quantities and low-stock levels.",
     slug: "Stockroom",
-    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Stockroom.exe",
-    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Stockroom.txt",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Stockroom.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Stockroom.txt",
   },
   {
     number: "02",
     name: "Duebook",
     category: "Customer dues",
-    description: "Keep customer balances, payment history, and follow-ups in one clear place.",
+    description: "Keep customer balances and payment notes organised.",
     slug: "Duebook",
-    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Duebook.exe",
-    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Duebook.txt",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Duebook.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Duebook.txt",
   },
   {
     number: "03",
     name: "Daymark",
-    category: "Business reports",
-    description: "Turn everyday sales and expense records into a report you can understand.",
+    category: "Sales records",
+    description: "Record sales and expenses and view simple totals.",
     slug: "Daymark",
-    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Daymark.exe",
-    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Daymark.txt",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Daymark.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Daymark.txt",
   },
   {
     number: "04",
     name: "Supplier Manager",
-    category: "Suppliers & purchases",
-    description: "Keep supplier contacts and purchase-related notes together.",
+    category: "Suppliers",
+    description: "Keep supplier contacts and purchasing notes together.",
     slug: "Supplier Manager",
-    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Supplier-Manager.exe",
-    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Supplier-Manager.txt",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Supplier-Manager.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Supplier-Manager.txt",
   },
   {
     number: "05",
     name: "Order Manager",
-    category: "Order tracking",
-    description: "Track customer orders, quantities, totals, and fulfilment status.",
+    category: "Orders",
+    description: "Track customer orders, quantities and fulfilment status.",
     slug: "Order Manager",
-    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Order-Manager.exe",
-    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Order-Manager.txt",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Order-Manager.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Order-Manager.txt",
   },
+  {
+    number: "06",
+    name: "InvoiceLite",
+    category: "Invoice register",
+    description: "Track invoice numbers, dates, totals and payment status.",
+    slug: "InvoiceLite",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-InvoiceLite.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-InvoiceLite.txt",
+  },
+  {
+    number: "07",
+    name: "ExpenseTrack",
+    category: "Expenses",
+    description: "Record business spending by date and category.",
+    slug: "ExpenseTrack",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-ExpenseTrack.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-ExpenseTrack.txt",
+  },
+  {
+    number: "08",
+    name: "CustomerBook",
+    category: "Customer contacts",
+    description: "Search customer contact details and notes.",
+    slug: "CustomerBook",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-CustomerBook.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-CustomerBook.txt",
+  },
+  {
+    number: "09",
+    name: "QuoteDesk",
+    category: "Quotations",
+    description: "Track quotes, values and acceptance status.",
+    slug: "QuoteDesk",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-QuoteDesk.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-QuoteDesk.txt",
+  },
+  {
+    number: "10",
+    name: "ServiceDesk",
+    category: "Service jobs",
+    description: "Track repair or service tickets, due dates and charges.",
+    slug: "ServiceDesk",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-ServiceDesk.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-ServiceDesk.txt",
+  }
 ];
 
 const steps = [
@@ -185,7 +230,7 @@ export default function Home() {
               <div className="eyebrow">THE PRODUCT LAB</div>
               <h2>Small tools.<br /><span className="muted-heading">Meaningful improvements.</span></h2>
             </div>
-            <p>We're investigating everyday business problems before choosing what to build first. These are early concepts, not released products.</p>
+            <p>Ten focused Windows tools for everyday business tasks. Download one tool or choose the complete suite.</p>
           </div>
           <div className="product-list">
             {plannedTools.map((tool) => (
@@ -197,8 +242,8 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="product-footnote">Each tool is available as an individual Windows download. The guides explain setup, local data storage and backups.</p>
-          <div className="suite-download"><div><span className="eyebrow">ALL-IN-ONE OPTION</span><h3>Softora Business Suite</h3><p>Get all five workspaces together in one desktop application.</p></div><div className="suite-actions"><a className="button button-primary" href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Business-Suite.exe">Download complete suite ↓</a><a href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Business-Suite.txt" target="_blank" rel="noreferrer">Read suite guide ↗</a></div></div>
+          <p className="product-footnote">All ten tools are available as individual Windows downloads. Each includes a quick-start guide. Data is stored locally on your computer.</p>
+          <div className="suite-download"><div><span className="eyebrow">ALL-IN-ONE OPTION</span><h3>Softora Business Suite</h3><p>Get all ten workspaces together in one desktop application.</p></div><div className="suite-actions"><a className="button button-primary" href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/Softora-Business-Suite.exe">Download complete suite ↓</a><a href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.3.0/HOW_TO_USE-Business-Suite.txt" target="_blank" rel="noreferrer">Read suite guide ↗</a></div></div>
         </div>
       </section>
 
