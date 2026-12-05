@@ -123,14 +123,15 @@ class RecordDialog(tk.Toplevel):
         self.destroy()
 
 class SoftoraApp(tk.Tk):
-    def __init__(self):
+    def __init__(self, default_module=None, standalone=False):
         super().__init__()
-        self.title(APP_NAME)
+        self.standalone = standalone
+        self.title(f"Softora {default_module}" if standalone else APP_NAME)
         self.geometry("1120x700")
         self.minsize(900, 580)
         self.configure(bg="#f4f7fc")
         self.db = connect()
-        self.active_module = "Stockroom"
+        self.active_module = default_module or "Stockroom"
         self.search_var = tk.StringVar()
         self.style = ttk.Style(self)
         try: self.style.theme_use("clam")
@@ -147,7 +148,7 @@ class SoftoraApp(tk.Tk):
         header.pack(fill="x")
         header.pack_propagate(False)
         tk.Label(header, text="softora.", bg="#14233d", fg="white", font=("Segoe UI", 22, "bold")).pack(side="left", padx=24)
-        tk.Label(header, text="BUSINESS SUITE", bg="#14233d", fg="#a9bce0", font=("Segoe UI", 9, "bold")).pack(side="left", padx=5, pady=(12, 0))
+        tk.Label(header, text=self.active_module.upper() if self.standalone else "BUSINESS SUITE", bg="#14233d", fg="#a9bce0", font=("Segoe UI", 9, "bold")).pack(side="left", padx=5, pady=(12, 0))
         tk.Label(header, text="Your records stay on this computer", bg="#14233d", fg="#c3cee0", font=("Segoe UI", 9)).pack(side="right", padx=24)
         body = ttk.Frame(self, padding=16)
         body.pack(fill="both", expand=True)
@@ -155,8 +156,11 @@ class SoftoraApp(tk.Tk):
         sidebar.pack(side="left", fill="y", padx=(0, 16))
         sidebar.pack_propagate(False)
         ttk.Label(sidebar, text="WORKSPACES", font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(6, 12))
-        for module in MODULES:
-            ttk.Button(sidebar, text=module, command=lambda m=module: self.switch_module(m)).pack(fill="x", pady=4)
+        if self.standalone:
+            ttk.Label(sidebar, text=self.active_module, font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=4)
+        else:
+            for module in MODULES:
+                ttk.Button(sidebar, text=module, command=lambda m=module: self.switch_module(m)).pack(fill="x", pady=4)
         ttk.Separator(sidebar).pack(fill="x", pady=16)
         ttk.Label(sidebar, text="QUICK HELP", font=("Segoe UI", 9, "bold")).pack(anchor="w", pady=(0, 8))
         ttk.Label(sidebar, text="Add records, edit them, search, or export a CSV backup.", wraplength=175).pack(anchor="w")
