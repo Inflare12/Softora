@@ -1,3 +1,5 @@
+import RequestForm from "./components/RequestForm";
+
 const plannedTools = [
   {
     number: "01",
@@ -193,6 +195,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <RequestForm />
 
       <section className="closing-section">
         <div className="closing-glow" />
