@@ -146,7 +146,7 @@ export default function Home() {
             </div>
             <h3>Your challenge. A considered solution.</h3>
             <p>Tell us what slows you down. We'll work with you to shape, build, and test software around the task.</p>
-            <a className="card-link" href="https://github.com/Inflare12/Softora">Follow the project on GitHub <Arrow /></a>
+            <a className="card-link" href="#request">Tell us what you need <Arrow /></a>
           </article>
         </div>
       </section>
@@ -199,8 +199,8 @@ export default function Home() {
         <div className="closing-content">
           <div className="eyebrow"><span className="eyebrow-dot" /> LET'S MAKE WORK BETTER</div>
           <h2>Have a workflow<br />worth improving?</h2>
-          <p>We're building Softora one useful solution at a time. Follow the project as the first tools take shape.</p>
-          <a className="button button-light" href="https://github.com/Inflare12/Softora">Meet us on GitHub <Arrow /></a>
+          <p>We're building Softora one useful solution at a time. Tell us what your business needs. We would love to understand the problem and explore a solution.</p>
+          <a className="button button-light" href="#request">Request custom software <Arrow /></a>
         </div>
         <div className="closing-mark"><BrandMark /></div>
       </section>
@@ -208,7 +208,7 @@ export default function Home() {
       <footer className="site-footer">
         <a className="brand footer-brand" href="#"><BrandMark /><span>softora<span className="brand-period">.</span></span></a>
         <span className="footer-copy">Software built around your needs.</span>
-        <div className="footer-right"><a href="https://github.com/Inflare12/Softora">GitHub <Arrow /></a><span>© {new Date().getFullYear()} Softora</span></div>
+        <div className="footer-right"><span>© {new Date().getFullYear()} Softora</span></div>
       </footer>
     </main>
   );
