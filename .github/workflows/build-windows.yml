@@ -1,0 +1,48 @@
+name: Build Softora Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packager
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build Windows executable
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Business-Suite desktop/softora_business_suite.py
+
+      - name: Prepare user guide
+        shell: pwsh
+        run: Copy-Item desktop/HOW_TO_USE.txt dist/HOW_TO_USE.txt
+
+      - name: Publish download release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: business-suite-v0.1.0
+          name: Softora Business Suite v0.1.0
+          body: |
+            First Windows desktop release of Softora Business Suite.
+            Includes Stockroom, Duebook, Daymark, Supplier Manager and Order Manager.
+            See HOW_TO_USE.txt before first use.
+          files: |
+            dist/Softora-Business-Suite.exe
+            dist/HOW_TO_USE.txt
+          overwrite_files: true
+          make_latest: true
