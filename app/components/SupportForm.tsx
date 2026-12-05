@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 
 export default function SupportForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -52,7 +53,7 @@ export default function SupportForm() {
           </div>
           <div className="form-honeypot" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
           <button className="button button-primary form-submit" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Submit support request"} <span className="arrow">↗</span></button>
-          <p className={\`form-message \${status}\`} role="status" aria-live="polite">{message}</p>
+          <p className={`form-message ${status}`} role="status" aria-live="polite">{message}</p>
           <p className="form-privacy">Support submissions are delivered only when Softora's email service is configured.</p>
         </form>
       </div>
