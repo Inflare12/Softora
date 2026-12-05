@@ -6,35 +6,45 @@ const plannedTools = [
     name: "Stockroom",
     category: "Inventory",
     description: "Know what is in stock, what is running low, and what needs attention.",
-    status: "Included in v0.1.0",
+    slug: "Stockroom",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Stockroom.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Stockroom.txt",
   },
   {
     number: "02",
     name: "Duebook",
     category: "Customer dues",
     description: "Keep customer balances, payment history, and follow-ups in one clear place.",
-    status: "Included in v0.1.0",
+    slug: "Duebook",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Duebook.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Duebook.txt",
   },
   {
     number: "03",
     name: "Daymark",
     category: "Business reports",
     description: "Turn everyday sales and expense records into a report you can understand.",
-    status: "Included in v0.1.0",
+    slug: "Daymark",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Daymark.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Daymark.txt",
   },
   {
     number: "04",
     name: "Supplier Manager",
     category: "Suppliers & purchases",
     description: "Keep supplier contacts and purchase-related notes together.",
-    status: "Included in v0.1.0",
+    slug: "Supplier Manager",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Supplier-Manager.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Supplier-Manager.txt",
   },
   {
     number: "05",
     name: "Order Manager",
     category: "Order tracking",
     description: "Track customer orders, quantities, totals, and fulfilment status.",
-    status: "Included in v0.1.0",
+    slug: "Order Manager",
+    download: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Order-Manager.exe",
+    guide: "https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Order-Manager.txt",
   },
 ];
 
@@ -183,11 +193,12 @@ export default function Home() {
                 <span className="product-number">{tool.number}</span>
                 <div className="product-name"><h3>{tool.name}</h3><span>{tool.category}</span></div>
                 <p>{tool.description}</p>
-                <span className="status-pill"><i />{tool.status}</span>
+                <div className="download-actions"><a href={tool.download}>Download app ↓</a><a href={tool.guide} target="_blank" rel="noreferrer">How to use ↗</a></div>
               </article>
             ))}
           </div>
-          <p className="product-footnote">The first release will be selected through real conversations and workflow research.</p>
+          <p className="product-footnote">Each tool is available as an individual Windows download. The guides explain setup, local data storage and backups.</p>
+          <div className="suite-download"><div><span className="eyebrow">ALL-IN-ONE OPTION</span><h3>Softora Business Suite</h3><p>Get all five workspaces together in one desktop application.</p></div><div className="suite-actions"><a className="button button-primary" href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/Softora-Business-Suite.exe">Download complete suite ↓</a><a href="https://github.com/Inflare12/Softora/releases/download/softora-apps-v0.2.0/HOW_TO_USE-Business-Suite.txt" target="_blank" rel="noreferrer">Read suite guide ↗</a></div></div>
         </div>
       </section>
 
