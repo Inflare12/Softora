@@ -1,4 +1,4 @@
-name: Build Softora Windows app
+name: Build and publish Softora Windows apps
 
 on:
   workflow_dispatch:
@@ -25,24 +25,43 @@ jobs:
       - name: Install packager
         run: python -m pip install --upgrade pip pyinstaller
 
-      - name: Build Windows executable
-        run: pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Business-Suite desktop/softora_business_suite.py
-
-      - name: Prepare user guide
+      - name: Build all Softora apps
         shell: pwsh
-        run: Copy-Item desktop/HOW_TO_USE.txt dist/HOW_TO_USE.txt
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Business-Suite desktop/softora_business_suite.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Stockroom --paths desktop desktop/launchers/stockroom.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Duebook --paths desktop desktop/launchers/duebook.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Daymark --paths desktop desktop/launchers/daymark.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Supplier-Manager --paths desktop desktop/launchers/supplier-manager.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Order-Manager --paths desktop desktop/launchers/order-manager.py
+          Copy-Item desktop/HOW_TO_USE.txt dist/HOW_TO_USE-Business-Suite.txt
+          Copy-Item desktop/guides/stockroom-HOW_TO_USE.txt dist/HOW_TO_USE-Stockroom.txt
+          Copy-Item desktop/guides/duebook-HOW_TO_USE.txt dist/HOW_TO_USE-Duebook.txt
+          Copy-Item desktop/guides/daymark-HOW_TO_USE.txt dist/HOW_TO_USE-Daymark.txt
+          Copy-Item desktop/guides/supplier-manager-HOW_TO_USE.txt dist/HOW_TO_USE-Supplier-Manager.txt
+          Copy-Item desktop/guides/order-manager-HOW_TO_USE.txt dist/HOW_TO_USE-Order-Manager.txt
 
-      - name: Publish download release
+      - name: Publish all downloads
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: business-suite-v0.1.0
-          name: Softora Business Suite v0.1.0
+          tag_name: softora-apps-v0.2.0
+          name: Softora Desktop Apps v0.2.0
           body: |
-            First Windows desktop release of Softora Business Suite.
-            Includes Stockroom, Duebook, Daymark, Supplier Manager and Order Manager.
-            See HOW_TO_USE.txt before first use.
+            Separate Windows downloads for Stockroom, Duebook, Daymark, Supplier Manager and Order Manager, plus the complete Softora Business Suite.
+            Each app includes its own HOW_TO_USE text guide.
+            These are early desktop releases. See the guides for local data storage and limitations.
           files: |
             dist/Softora-Business-Suite.exe
-            dist/HOW_TO_USE.txt
+            dist/HOW_TO_USE-Business-Suite.txt
+            dist/Softora-Stockroom.exe
+            dist/HOW_TO_USE-Stockroom.txt
+            dist/Softora-Duebook.exe
+            dist/HOW_TO_USE-Duebook.txt
+            dist/Softora-Daymark.exe
+            dist/HOW_TO_USE-Daymark.txt
+            dist/Softora-Supplier-Manager.exe
+            dist/HOW_TO_USE-Supplier-Manager.txt
+            dist/Softora-Order-Manager.exe
+            dist/HOW_TO_USE-Order-Manager.txt
           overwrite_files: true
           make_latest: true
