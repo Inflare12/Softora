@@ -6,21 +6,35 @@ const plannedTools = [
     name: "Stockroom",
     category: "Inventory",
     description: "Know what is in stock, what is running low, and what needs attention.",
-    status: "In discovery",
+    status: "Included in v0.1.0",
   },
   {
     number: "02",
     name: "Duebook",
     category: "Customer dues",
     description: "Keep customer balances, payment history, and follow-ups in one clear place.",
-    status: "In discovery",
+    status: "Included in v0.1.0",
   },
   {
     number: "03",
     name: "Daymark",
     category: "Business reports",
     description: "Turn everyday sales and expense records into a report you can understand.",
-    status: "In discovery",
+    status: "Included in v0.1.0",
+  },
+  {
+    number: "04",
+    name: "Supplier Manager",
+    category: "Suppliers & purchases",
+    description: "Keep supplier contacts and purchase-related notes together.",
+    status: "Included in v0.1.0",
+  },
+  {
+    number: "05",
+    name: "Order Manager",
+    category: "Order tracking",
+    description: "Track customer orders, quantities, totals, and fulfilment status.",
+    status: "Included in v0.1.0",
   },
 ];
 
@@ -69,6 +83,7 @@ export default function Home() {
           <a href="#products">Products</a>
           <a href="#custom">Custom software</a>
           <a href="#approach">Our approach</a>
+          <a href="/customer-care">Customer care</a>
         </nav>
         <a className="header-cta" href="#custom">Work with us <Arrow /></a>
       </header>
@@ -212,7 +227,7 @@ export default function Home() {
       <footer className="site-footer">
         <a className="brand footer-brand" href="#"><BrandMark /><span>softora<span className="brand-period">.</span></span></a>
         <span className="footer-copy">Software built around your needs.</span>
-        <div className="footer-right"><span>© {new Date().getFullYear()} Softora</span></div>
+        <div className="footer-right"><a href="/customer-care">Customer care</a><span>© {new Date().getFullYear()} Softora</span></div>
       </footer>
     </main>
   );
