@@ -16,15 +16,12 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install packager
         run: python -m pip install --upgrade pip pyinstaller
-
       - name: Build all Softora apps
         shell: pwsh
         run: |
@@ -34,22 +31,30 @@ jobs:
           pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Daymark --paths desktop desktop/launchers/daymark.py
           pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Supplier-Manager --paths desktop desktop/launchers/supplier-manager.py
           pyinstaller --noconfirm --clean --onefile --windowed --name Softora-Order-Manager --paths desktop desktop/launchers/order-manager.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-InvoiceLite --paths desktop desktop/launchers/invoicelite.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-ExpenseTrack --paths desktop desktop/launchers/expensetrack.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-CustomerBook --paths desktop desktop/launchers/customerbook.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-QuoteDesk --paths desktop desktop/launchers/quotedesk.py
+          pyinstaller --noconfirm --clean --onefile --windowed --name Softora-ServiceDesk --paths desktop desktop/launchers/servicedesk.py
           Copy-Item desktop/HOW_TO_USE.txt dist/HOW_TO_USE-Business-Suite.txt
           Copy-Item desktop/guides/stockroom-HOW_TO_USE.txt dist/HOW_TO_USE-Stockroom.txt
           Copy-Item desktop/guides/duebook-HOW_TO_USE.txt dist/HOW_TO_USE-Duebook.txt
           Copy-Item desktop/guides/daymark-HOW_TO_USE.txt dist/HOW_TO_USE-Daymark.txt
           Copy-Item desktop/guides/supplier-manager-HOW_TO_USE.txt dist/HOW_TO_USE-Supplier-Manager.txt
           Copy-Item desktop/guides/order-manager-HOW_TO_USE.txt dist/HOW_TO_USE-Order-Manager.txt
-
+          Copy-Item desktop/guides/invoicelite-HOW_TO_USE.txt dist/HOW_TO_USE-InvoiceLite.txt
+          Copy-Item desktop/guides/expensetrack-HOW_TO_USE.txt dist/HOW_TO_USE-ExpenseTrack.txt
+          Copy-Item desktop/guides/customerbook-HOW_TO_USE.txt dist/HOW_TO_USE-CustomerBook.txt
+          Copy-Item desktop/guides/quotedesk-HOW_TO_USE.txt dist/HOW_TO_USE-QuoteDesk.txt
+          Copy-Item desktop/guides/servicedesk-HOW_TO_USE.txt dist/HOW_TO_USE-ServiceDesk.txt
       - name: Publish all downloads
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: softora-apps-v0.2.0
-          name: Softora Desktop Apps v0.2.0
+          tag_name: softora-apps-v0.3.0
+          name: Softora Desktop Apps v0.3.0
           body: |
-            Separate Windows downloads for Stockroom, Duebook, Daymark, Supplier Manager and Order Manager, plus the complete Softora Business Suite.
-            Each app includes its own HOW_TO_USE text guide.
-            These are early desktop releases. See the guides for local data storage and limitations.
+            Softora now includes ten focused Windows desktop tools plus the all-in-one Business Suite.
+            Each standalone app includes a quick guide. Early release: local-only storage, no cloud sync or multi-user collaboration.
           files: |
             dist/Softora-Business-Suite.exe
             dist/HOW_TO_USE-Business-Suite.txt
@@ -63,5 +68,15 @@ jobs:
             dist/HOW_TO_USE-Supplier-Manager.txt
             dist/Softora-Order-Manager.exe
             dist/HOW_TO_USE-Order-Manager.txt
+            dist/Softora-InvoiceLite.exe
+            dist/HOW_TO_USE-InvoiceLite.txt
+            dist/Softora-ExpenseTrack.exe
+            dist/HOW_TO_USE-ExpenseTrack.txt
+            dist/Softora-CustomerBook.exe
+            dist/HOW_TO_USE-CustomerBook.txt
+            dist/Softora-QuoteDesk.exe
+            dist/HOW_TO_USE-QuoteDesk.txt
+            dist/Softora-ServiceDesk.exe
+            dist/HOW_TO_USE-ServiceDesk.txt
           overwrite_files: true
           make_latest: true
